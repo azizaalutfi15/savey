@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAVEY — Little Savings, Big Dreams</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- BRAND HEADER -->
+        <header class="brand-header">
+            <div>
+                <h1>SAVEY <span>♡</span></h1>
+                <p>LITTLE SAVINGS, BIG DREAMS!</p>
+            </div>
+            <div class="brand-icon">🍓</div>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+            <button class="nav-button" data-page="setup">
+                ⚙️ Setup
+            </button>
+
+            <button class="nav-button active" data-page="home">
+                🏠 Home
+            </button>
+
+            <button class="nav-button" data-page="envelopes">
+                💌 Envelopes
+            </button>
+
+            <button class="nav-button" data-page="history">
+                📖 History
+            </button>
+        </nav>
+
+        <main>
+            <!-- SETUP SAVINGS PAGE -->
+            <section class="page" id="setup">
+
+                <div class="section-heading">
+                    <h2>Setup Your Savings 💗</h2>
+                    <p>Make your own savings challenge!</p>
+                </div>
+
+                <div class="setup-card">
+
+                    <div class="setup-field">
+                        <label for="targetInput">Savings Target (Rp)</label>
+                        <input type="number" id="targetInput" min="1000" value="15000000"
+                            placeholder="Contoh: 15000000">
+                    </div>
+
+                    <div class="setup-field">
+                        <label for="envelopeCountInput">Number of Envelopes</label>
+                        <input type="number" id="envelopeCountInput" min="1" max="500" value="100">
+                    </div>
+
+                    <div class="setup-field">
+                        <label for="slotsPerEnvelopeInput">
+                            Nominal per Envelope
+                        </label>
+                        <select id="slotsPerEnvelopeInput">
+                            <option value="3">3 Nominal</option>
+                            <option value="6" selected>6 Nominal</option>
+                            <option value="10">10 Nominal</option>
+                        </select>
+                    </div>
+
+                    <button id="generateSavingsButton" class="generate-button">
+                        Create My Savings Plan 💌
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- HOME PAGE -->
+            <section class="page active" id="home">
+                <div class="welcome">
+                    <p class="eyebrow">HELLO, LITTLE SAVER! ✨</p>
+                    <h2>Welcome to SAVEY!</h2>
+                    <p>Small steps today, big dreams tomorrow.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card pink">
+                        <span>💰</span>
+                        <p>Total Savings</p>
+                        <h3 id="savedAmount">Rp0</h3>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <span>💌</span>
+                        <p>Envelopes Completed</p>
+                        <h3 id="completedCount">0/100</h3>
+                    </div>
+
+                    <div class="stat-card blue">
+                        <span>🎯</span>
+                        <p>Remaining Target</p>
+                        <h3 id="remainingAmount">Rp15.000.000</h3>
+                    </div>
+                </div>
+
+                <div class="balance-card">
+                    <div class="target-row">
+                        <span>My Savings Goal</span>
+                        <strong id="goalTarget">Rp15.000.000</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <p class="progress-label" id="progressText">
+                        0% tercapai
+                    </p>
+                </div>
+            </section>
+
+            <!-- ENVELOPES PAGE -->
+            <section class="page" id="envelopes">
+                <div class="section-heading">
+                    <h2>My Envelopes 💌</h2>
+                    <p>One envelope closer to your dream!</p>
+                </div>
+
+                <div class="envelope-grid" id="envelopeGrid"></div>
+            </section>
+
+            <!-- HISTORY PAGE -->
+            <section class="page" id="history">
+                <div class="section-heading">
+                    <h2>My Saving Journey 📖</h2>
+                    <p>Every little step counts!</p>
+                </div>
+
+                <div class="history-group saved-group">
+                    <h3>💚 Successfully Saved</h3>
+                    <div id="savedHistoryList"></div>
+                </div>
+
+
+                <div class="history-group cancelled-group">
+                    <div class="history-heading">
+                        <h3>💗 Cancelled Savings</h3>
+                        <button id="clearCancelledHistory" class="clear-history-btn">
+                            Clear History
+                        </button>
+                    </div>
+
+                    <div id="cancelledHistoryList"></div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
